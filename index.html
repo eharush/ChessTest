@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>לומדים שחמט</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <button id="home-btn" class="home-btn" type="button" aria-label="חזרה לתפריט">🏠 תפריט</button>
+    <h1 id="screen-title">לומדים שחמט</h1>
+    <span class="spacer"></span>
+  </header>
+
+  <main id="app">
+    <!-- מסך ראשי -->
+    <section id="screen-home" class="screen active">
+      <h2 class="welcome">שלום! בואו נלמד שחמט יחד 🎉</h2>
+      <p class="subtitle">בחרו שיעור:</p>
+      <div class="menu-grid">
+        <button class="lesson-card" data-screen="setup">
+          <span class="emoji">♟️</span>
+          <span class="card-title">סידור הלוח</span>
+          <span class="card-sub">איפה כל כלי עומד בהתחלה</span>
+        </button>
+        <button class="lesson-card" data-screen="moves">
+          <span class="emoji">🎯</span>
+          <span class="card-title">מהלכי הכלים</span>
+          <span class="card-sub">איך כל כלי זז</span>
+        </button>
+        <button class="lesson-card" data-screen="capture">
+          <span class="emoji">⚔️</span>
+          <span class="card-title">לקיחת כלי</span>
+          <span class="card-sub">איך אוכלים כלי של היריב</span>
+        </button>
+        <button class="lesson-card" data-screen="check">
+          <span class="emoji">⚠️</span>
+          <span class="card-title">שח</span>
+          <span class="card-sub">המלך בסכנה!</span>
+        </button>
+        <button class="lesson-card" data-screen="checkmate">
+          <span class="emoji">👑</span>
+          <span class="card-title">שח־מט</span>
+          <span class="card-sub">איך מנצחים במשחק</span>
+        </button>
+        <button class="lesson-card" data-screen="stalemate">
+          <span class="emoji">🤝</span>
+          <span class="card-title">פט</span>
+          <span class="card-sub">משחק שנגמר בתיקו</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- סידור הלוח -->
+    <section id="screen-setup" class="screen">
+      <h2>סידור הלוח</h2>
+      <p class="lesson-intro">גררו כל כלי לריבוע הנכון. הלבן מתחיל בשורות התחתונות, השחור בעליונות.</p>
+      <div class="lesson-layout">
+        <div class="tray" id="setup-tray"></div>
+        <div class="board-wrap">
+          <div id="setup-board" class="board"></div>
+          <div class="ranks" id="setup-ranks"></div>
+          <div class="files" id="setup-files"></div>
+        </div>
+      </div>
+      <div class="status" id="setup-status">כלים שנותרו: <span id="setup-remaining">32</span></div>
+      <div class="celebrate hidden" id="setup-celebrate">
+        <div class="big-emoji">🏆</div>
+        <h3>כל הכבוד! סידרת את כל הכלים!</h3>
+        <button class="primary-btn" id="setup-restart">עוד פעם</button>
+      </div>
+    </section>
+
+    <!-- מהלכי הכלים -->
+    <section id="screen-moves" class="screen">
+      <h2>מהלכי הכלים</h2>
+      <p class="lesson-intro">בחרו כלי ולחצו עליו בלוח כדי לראות לאן הוא יכול לזוז.</p>
+      <div class="piece-picker" id="piece-picker"></div>
+      <div class="lesson-layout">
+        <div class="board-wrap">
+          <div id="moves-board" class="board"></div>
+        </div>
+        <div class="info-panel" id="moves-info">
+          <h3 id="moves-piece-name">בחרו כלי</h3>
+          <p id="moves-piece-desc">לחצו על אחד הכלים למעלה.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- לקיחה -->
+    <section id="screen-capture" class="screen">
+      <h2>לקיחת כלי</h2>
+      <p class="lesson-intro">לקחו את הכלי השחור! לחצו על הכלי הלבן ואז על הריבוע עם הכלי השחור.</p>
+      <div class="lesson-layout">
+        <div class="board-wrap">
+          <div id="capture-board" class="board"></div>
+        </div>
+        <div class="info-panel">
+          <h3 id="capture-title">תרגיל 1</h3>
+          <p id="capture-desc"></p>
+          <div class="btn-row">
+            <button class="secondary-btn" id="capture-prev">➡ הקודם</button>
+            <button class="secondary-btn" id="capture-next">הבא ⬅</button>
+          </div>
+          <div id="capture-feedback" class="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שח -->
+    <section id="screen-check" class="screen">
+      <h2>שח</h2>
+      <p class="lesson-intro">כשהמלך מותקף — זה שח! חייבים מיד להציל אותו.</p>
+      <div class="lesson-layout">
+        <div class="board-wrap">
+          <div id="check-board" class="board"></div>
+        </div>
+        <div class="info-panel">
+          <h3 id="check-title">דוגמה 1</h3>
+          <p id="check-desc"></p>
+          <div class="btn-row">
+            <button class="secondary-btn" id="check-prev">➡ הקודם</button>
+            <button class="secondary-btn" id="check-next">הבא ⬅</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שח-מט -->
+    <section id="screen-checkmate" class="screen">
+      <h2>שח־מט</h2>
+      <p class="lesson-intro">שח־מט הוא סוף המשחק — המלך בשח ואי אפשר להציל אותו. זה ניצחון!</p>
+      <div class="lesson-layout">
+        <div class="board-wrap">
+          <div id="checkmate-board" class="board"></div>
+        </div>
+        <div class="info-panel">
+          <h3 id="checkmate-title">דוגמה 1</h3>
+          <p id="checkmate-desc"></p>
+          <div class="btn-row">
+            <button class="secondary-btn" id="checkmate-prev">➡ הקודם</button>
+            <button class="secondary-btn" id="checkmate-next">הבא ⬅</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- פט -->
+    <section id="screen-stalemate" class="screen">
+      <h2>פט</h2>
+      <p class="lesson-intro">פט זה כשתור השחקן, אבל אין לו שום מהלך חוקי והמלך שלו לא בשח. זה נגמר בתיקו!</p>
+      <div class="lesson-layout">
+        <div class="board-wrap">
+          <div id="stalemate-board" class="board"></div>
+        </div>
+        <div class="info-panel">
+          <h3 id="stalemate-title">דוגמה 1</h3>
+          <p id="stalemate-desc"></p>
+          <div class="btn-row">
+            <button class="secondary-btn" id="stalemate-prev">➡ הקודם</button>
+            <button class="secondary-btn" id="stalemate-next">הבא ⬅</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/pieces.js"></script>
+  <script src="js/moves.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
