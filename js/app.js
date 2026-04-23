@@ -1,6 +1,6 @@
 // ניווט בין מסכים + הרכבה של כל שיעור.
 
-const SCREENS = ['home', 'setup', 'moves', 'capture', 'check', 'checkmate', 'stalemate'];
+const SCREENS = ['home', 'setup', 'moves', 'capture', 'check', 'checkmate', 'stalemate', 'castling'];
 const SCREEN_TITLES = {
   home: 'לומדים שחמט',
   setup: 'סידור הלוח',
@@ -9,6 +9,7 @@ const SCREEN_TITLES = {
   check: 'שח',
   checkmate: 'שח־מט',
   stalemate: 'פט',
+  castling: 'הצרחה',
 };
 
 function showScreen(name) {
@@ -27,6 +28,7 @@ function showScreen(name) {
   if (name === 'check') initCheckLesson();
   if (name === 'checkmate') initCheckmateLesson();
   if (name === 'stalemate') initStalemateLesson();
+  if (name === 'castling') initCastlingLesson();
 }
 
 // ניווט מהתפריט
@@ -299,6 +301,20 @@ function initStalemateLesson() {
       const cell = document.querySelector(`#stalemate-board [data-square="${kingSq}"]`);
       if (cell) cell.classList.add('selected');
     }
+  });
+}
+
+// --------- הצרחה ---------
+function initCastlingLesson() {
+  buildEmptyBoardEl('castling-board');
+  makeBrowser('castling-list', 'castling', CASTLING_POSITIONS, (item) => {
+    const board = { ...item.board };
+    renderPosition('castling-board', board);
+    clearHighlights('castling-board');
+    item.highlightSquares.forEach(sq => {
+      const cell = document.querySelector(`#castling-board [data-square="${sq}"]`);
+      if (cell) cell.classList.add('selected');
+    });
   });
 }
 
